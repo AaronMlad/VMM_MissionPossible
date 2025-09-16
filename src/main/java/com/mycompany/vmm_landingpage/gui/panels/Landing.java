@@ -19,6 +19,7 @@ public class Landing extends JPanel {
     public Landing() {
         this.themeManager = ThemeManager.getInstance();
         initializeUI();
+        themeManager.addThemeChangeListener(isDarkMode -> updateTheme());
     }
     
     private void initializeUI() {
@@ -30,13 +31,12 @@ public class Landing extends JPanel {
         mainPanel.setBorder(new EmptyBorder(50, 100, 100, 100));
         mainPanel.setOpaque(false);
         
-        // Title with VMM_Green color
-        titleLabel = new JLabel("<html>Welcome to <span style='color:#" + 
-            String.format("%06X", themeManager.getVmmGreen().getRGB() & 0x00FFFFFF) + 
-            "'>Mission Possible</span></html>");
+        titleLabel = new JLabel();
+        titleLabel.setText("<html>Mission Possible</html>");
+        titleLabel.setForeground(themeManager.getForegroundColor());
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 45));
         titleLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
-        titleLabel.setForeground(themeManager.getForegroundColor());
+        // The actual text and colors will be set in updateTheme()
         
         // Subtitle
         subtitleLabel = new JLabel("<html>Your time.<br>Your goals.<br>You're the boss.</html>");
@@ -56,12 +56,14 @@ public class Landing extends JPanel {
         getStartedButton = new JButton("Get Started");
         getStartedButton.setFont(new Font("Segoe UI", Font.BOLD, 16));
         getStartedButton.setAlignmentX(Component.LEFT_ALIGNMENT);
-        getStartedButton.setBackground(themeManager.getButtonBackground());
-        getStartedButton.setForeground(themeManager.getButtonForeground());
+        getStartedButton.setOpaque(true);
+        getStartedButton.setContentAreaFilled(true);
         getStartedButton.setBorderPainted(false);
         getStartedButton.setFocusPainted(false);
         getStartedButton.setPreferredSize(new Dimension(150, 45));
         getStartedButton.setMaximumSize(new Dimension(150, 45));
+        getStartedButton.setBackground(themeManager.getButtonBackground());
+        getStartedButton.setForeground(themeManager.getButtonForeground());
         
         getStartedButton.addActionListener(e -> {
             System.out.println("Get Started button clicked!");
@@ -88,12 +90,15 @@ public class Landing extends JPanel {
             if (getStartedButton != null) {
                 getStartedButton.setBackground(themeManager.getButtonBackground());
                 getStartedButton.setForeground(themeManager.getButtonForeground());
+                getStartedButton.setOpaque(true);
+                getStartedButton.setContentAreaFilled(true);
+                getStartedButton.setBorderPainted(false);
             }
-            
-            // Update text colors
-            titleLabel.setForeground(themeManager.getForegroundColor());
             subtitleLabel.setForeground(themeManager.getTextSecondary());
             descriptionLabel.setForeground(themeManager.getTextSecondary());
+            
+            revalidate();
+            repaint();
         }
     }
 }

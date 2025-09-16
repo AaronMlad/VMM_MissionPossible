@@ -204,7 +204,7 @@ public class ThemeManager {
     }
     
     public Color getButtonBackground() {
-        return darkMode ? VMM_LightGreen : VMM_Green;
+        return darkMode ? VMM_White : VMM_Green;
     }
     
     public Color getButtonForeground() {
